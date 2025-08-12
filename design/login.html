@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>完美直播 - 登录</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href=" https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -36,133 +36,146 @@
             ::-webkit-scrollbar { display:none; }
             ::-webkit-scrollbar-track { background: transparent; }
             ::-webkit-scrollbar-thumb { background: transparent; }
+            /* 添加手机边框样式 */
+            .phone-mockup {
+                position: relative;
+                width: 375px;
+                height: 812px;
+                margin: 0 auto;
+                border: 16px solid #000;
+                border-radius: 40px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+                overflow: hidden;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen flex flex-col">
-    <!-- 顶部返回按钮 -->
-    <div class="pt-8 px-6">
-        <button class="text-gray-500">
-            <i class="fa fa-arrow-left text-xl"></i>
-        </button>
-    </div>
-
-    <!-- 登录表单容器 -->
-    <div class="flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20">
-        <!-- Logo -->
-        <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8">
-            <i class="fa fa-video-camera text-primary text-3xl"></i>
-        </div>
-        <h1 class="text-2xl font-bold mb-10">完美直播</h1>
-
-        <!-- 登录表单 -->
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
-            <!-- 登录方式切换 -->
-            <div class="flex border-b mb-6">
-                <button class="pb-3 mr-8 font-medium text-primary border-b-2 border-primary">密码登录</button>
-                <button class="pb-3 text-gray-custom">验证码登录</button>
-            </div>
-
-            <!-- 手机号输入 -->
-            <div class="mb-4 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-mobile text-xl"></i>
-                </div>
-                <input type="tel" placeholder="请输入手机号" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl input-focus"
-                       maxlength="11">
-            </div>
-
-            <!-- 密码输入 -->
-            <div class="mb-6 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-lock"></i>
-                </div>
-                <input type="password" placeholder="请输入密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
-                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-eye-slash"></i>
-                </button>
-            </div>
-
-            <!-- 忘记密码 -->
-            <div class="text-right mb-6">
-                <a href="#" class="text-primary text-sm hover:underline">忘记密码?</a>
-            </div>
-
-            <!-- 登录按钮 -->
-            <button class="w-full bg-primary text-white py-3 rounded-xl font-medium mb-6 hover:bg-primary/90 active:scale-99 transition-all">
-                登录
+<body class="bg-[#f6f6f6] flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
+        <!-- 顶部返回按钮 -->
+        <div class="pt-8 px-6">
+            <button class="text-gray-500">
+                <i class="fa fa-arrow-left text-xl"></i>
             </button>
+        </div>
 
-            <!-- 其他登录方式 -->
-            <div class="text-center mb-6">
-                <p class="text-gray-custom text-sm mb-4">其他登录方式</p>
-                <div class="flex justify-center space-x-6">
-                    <button class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-500">
-                        <i class="fa fa-weixin text-xl"></i>
-                    </button>
-                    <button class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
-                        <i class="fa fa-qq text-xl"></i>
+        <!-- 登录表单容器 -->
+        <div class="flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20">
+            <!-- Logo -->
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8">
+                <i class="fa fa-video-camera text-primary text-3xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold mb-10">完美直播</h1>
+
+            <!-- 登录表单 -->
+            <div class="w-full max-w-md bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
+                <!-- 登录方式切换 -->
+                <div class="flex border-b mb-6">
+                    <button class="pb-3 mr-8 font-medium text-primary border-b-2 border-primary">密码登录</button>
+                    <button class="pb-3 text-gray-custom">验证码登录</button>
+                </div>
+
+                <!-- 手机号输入 -->
+                <div class="mb-4 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-mobile text-xl"></i>
+                    </div>
+                    <input type="tel" placeholder="请输入手机号" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl input-focus"
+                           maxlength="11">
+                </div>
+
+                <!-- 密码输入 -->
+                <div class="mb-6 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-lock"></i>
+                    </div>
+                    <input type="password" placeholder="请输入密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-eye-slash"></i>
                     </button>
                 </div>
+
+                <!-- 忘记密码 -->
+                <div class="text-right mb-6">
+                    <ahref="#" class="text-primary text-sm hover:underline">忘记密码?</a>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button class="w-full bg-primary text-white py-3 rounded-xl font-medium mb-6 hover:bg-primary/90 active:scale-99 transition-all">
+                    登录
+                </button>
+
+                <!-- 其他登录方式 -->
+                <div class="text-center mb-6">
+                    <p class="text-gray-custom text-sm mb-4">其他登录方式</p>
+                    <div class="flex justify-center space-x-6">
+                        <button class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-500">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </button>
+                        <button class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
+                            <i class="fa fa-qq text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 注册链接 -->
+            <div class="text-center text-gray-custom text-sm">
+                <span>还没有账号?</span>
+                <a href="register.html" class="text-primary ml-1 hover:underline">立即注册</a>
+            </div>
+
+            <!-- 隐私政策 -->
+            <div class="text-center text-gray-400 text-xs mt-10">
+                <p>登录即表示同意</p>
+                <p class="mt-1">
+                    <a href="#" class="hover:underline">《用户协议》</a> 和 <a href="#" class="hover:underline">《隐私政策》</a>
+                </p>
             </div>
         </div>
 
-        <!-- 注册链接 -->
-        <div class="text-center text-gray-custom text-sm">
-            <span>还没有账号?</span>
-            <a href="register.html" class="text-primary ml-1 hover:underline">立即注册</a>
-        </div>
-
-        <!-- 隐私政策 -->
-        <div class="text-center text-gray-400 text-xs mt-10">
-            <p>登录即表示同意</p>
-            <p class="mt-1">
-                <a href="#" class="hover:underline">《用户协议》</a> 和 <a href="#" class="hover:underline">《隐私政策》</a>
-            </p>
-        </div>
-    </div>
-
-    <script>
-        // 密码可见性切换
-        document.querySelector('.fa-eye-slash').parentElement.addEventListener('click', function() {
-            const icon = this.querySelector('i');
-            const input = this.parentElement.querySelector('input');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            } else {
-                input.type = 'password';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            }
-        });
-
-        // 登录方式切换
-        document.querySelectorAll('.flex.border-b button').forEach(button => {
-            button.addEventListener('click', function() {
-                // 移除所有选中状态
-                document.querySelectorAll('.flex.border-b button').forEach(btn => {
-                    btn.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-medium');
-                    btn.classList.add('text-gray-custom');
-                });
-                // 设置当前选中状态
-                this.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-medium');
-                this.classList.remove('text-gray-custom');
+        <script>
+            // 密码可见性切换
+            document.querySelector('.fa-eye-slash').parentElement.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                const input = this.parentElement.querySelector('input');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
             });
-        });
 
-        // 登录按钮点击事件
-        document.querySelector('button.bg-primary').addEventListener('click', function() {
-            const phoneInput = document.querySelector('input[type="tel"]');
-            if (!phoneInput.value) {
-                alert('请输入手机号');
-                return;
-            }
-            alert('登录成功');
-            // 实际应用中这里会跳转到首页
-            window.location.href = 'home.html';
-        });
-    </script>
+            // 登录方式切换
+            document.querySelectorAll('.flex.border-b button').forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有选中状态
+                    document.querySelectorAll('.flex.border-b button').forEach(btn => {
+                        btn.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-medium');
+                        btn.classList.add('text-gray-custom');
+                    });
+                    // 设置当前选中状态
+                    this.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-medium');
+                    this.classList.remove('text-gray-custom');
+                });
+            });
+
+            // 登录按钮点击事件
+            document.querySelector('button.bg-primary').addEventListener('click', function() {
+                const phoneInput = document.querySelector('input[type="tel"]');
+                if (!phoneInput.value) {
+                    alert('请输入手机号');
+                    return;
+                }
+                alert('登录成功');
+                // 实际应用中这里会跳转到首页
+                window.location.href = 'home.html';
+            });
+        </script>
+    </div>
 </body>
 </html>

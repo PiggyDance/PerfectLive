@@ -39,11 +39,22 @@
             .card-shadow {
                 box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             }
+            /* 添加手机边框样式 */
+            .phone-mockup {
+                position: relative;
+                width: 375px;
+                height: 812px;
+                margin: 0 auto;
+                border: 16px solid #000;
+                border-radius: 40px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+                overflow: hidden;
+            }
         }
     </style>
 </head>
-<body class="bg-[#f6f6f6] scrollbar-hidden min-h-screen">
-    <div class="phone-mockup m-auto">
+<body class="bg-[#f6f6f6] flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
         <!-- 用户信息区域 -->
         <div class="bg-white p-6 mb-4">
         <div class="flex flex-col items-center">
@@ -154,5 +165,6 @@
             window.history.back();
         });
     </script>
+    </div>
 </body>
 </html>

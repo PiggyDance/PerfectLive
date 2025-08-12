@@ -32,162 +32,175 @@
             .input-focus {
                 @apply focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none;
             }
+            /* 添加手机边框样式 */
+            .phone-mockup {
+                position: relative;
+                width: 375px;
+                height: 812px;
+                margin: 0 auto;
+                border: 16px solid #000;
+                border-radius: 40px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+                overflow: hidden;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen flex flex-col">
-    <!-- 顶部返回按钮 -->
-    <div class="pt-8 px-6">
-        <button class="text-gray-500">
-            <i class="fa fa-arrow-left text-xl"></i>
-        </button>
-    </div>
-
-    <!-- 注册表单容器 -->
-    <div class="flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20">
-        <!-- Logo -->
-        <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8">
-            <i class="fa fa-video-camera text-primary text-3xl"></i>
-        </div>
-        <h1 class="text-2xl font-bold mb-10">完美直播</h1>
-
-        <!-- 注册表单 -->
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
-            <h2 class="text-xl font-bold mb-6">账号注册</h2>
-
-            <!-- 手机号输入 -->
-            <div class="mb-4 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-mobile text-xl"></i>
-                </div>
-                <input type="tel" placeholder="请输入手机号" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl input-focus"
-                       maxlength="11">
-            </div>
-
-            <!-- 验证码输入 -->
-            <div class="mb-4 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-shield"></i>
-                </div>
-                <input type="text" placeholder="请输入验证码" class="w-full pl-10 pr-32 py-3 border border-gray-300 rounded-xl input-focus"
-                       maxlength="6">
-                <button id="verifyCodeBtn" class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-primary/10 text-primary px-3 py-1 rounded-lg text-sm">
-                    获取验证码
-                </button>
-            </div>
-
-            <!-- 密码输入 -->
-            <div class="mb-4 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-lock"></i>
-                </div>
-                <input type="password" placeholder="请设置密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
-                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-eye-slash"></i>
-                </button>
-            </div>
-
-            <!-- 确认密码 -->
-            <div class="mb-6 relative">
-                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-lock"></i>
-                </div>
-                <input type="password" placeholder="请确认密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
-                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
-                    <i class="fa fa-eye-slash"></i>
-                </button>
-            </div>
-
-            <!-- 注册协议 -->
-            <div class="flex items-start mb-6">
-                <input type="checkbox" id="agreement" class="mt-1 mr-2">
-                <label for="agreement" class="text-sm text-gray-custom">
-                    我已阅读并同意<a href="#" class="text-primary hover:underline">《用户协议》</a>和<a href="#" class="text-primary hover:underline">《隐私政策》</a>
-                </label>
-            </div>
-
-            <!-- 注册按钮 -->
-            <button id="registerBtn" class="w-full bg-primary text-white py-3 rounded-xl font-medium mb-6 hover:bg-primary/90 active:scale-99 transition-all" disabled>
-                注册
+<body class="bg-[#f6f6f6] flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
+        <!-- 顶部返回按钮 -->
+        <div class="pt-8 px-6">
+            <button class="text-gray-500">
+                <i class="fa fa-arrow-left text-xl"></i>
             </button>
+        </div>
 
-            <!-- 登录链接 -->
-            <div class="text-center">
-                <span class="text-gray-custom">已有账号?</span>
-                <a href="login.html" class="text-primary hover:underline">立即登录</a>
+        <!-- 注册表单容器 -->
+        <div class="flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20">
+            <!-- Logo -->
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8">
+                <i class="fa fa-video-camera text-primary text-3xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold mb-10">完美直播</h1>
+
+            <!-- 注册表单 -->
+            <div class="w-full max-w-md bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
+                <h2 class="text-xl font-bold mb-6">账号注册</h2>
+
+                <!-- 手机号输入 -->
+                <div class="mb-4 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-mobile text-xl"></i>
+                    </div>
+                    <input type="tel" placeholder="请输入手机号" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl input-focus"
+                           maxlength="11">
+                </div>
+
+                <!-- 验证码输入 -->
+                <div class="mb-4 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <input type="text" placeholder="请输入验证码" class="w-full pl-10 pr-32 py-3 border border-gray-300 rounded-xl input-focus"
+                           maxlength="6">
+                    <button id="verifyCodeBtn" class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-primary/10 text-primary px-3 py-1 rounded-lg text-sm">
+                        获取验证码
+                    </button>
+                </div>
+
+                <!-- 密码输入 -->
+                <div class="mb-4 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-lock"></i>
+                    </div>
+                    <input type="password" placeholder="请设置密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-eye-slash"></i>
+                    </button>
+                </div>
+
+                <!-- 确认密码 -->
+                <div class="mb-6 relative">
+                    <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-lock"></i>
+                    </div>
+                    <input type="password" placeholder="请确认密码" class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl input-focus">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-custom">
+                        <i class="fa fa-eye-slash"></i>
+                    </button>
+                </div>
+
+                <!-- 注册协议 -->
+                <div class="flex items-start mb-6">
+                    <input type="checkbox" id="agreement" class="mt-1 mr-2">
+                    <label for="agreement" class="text-sm text-gray-custom">
+                        我已阅读并同意<a href="#" class="text-primary hover:underline">《用户协议》</a>和<a href="#" class="text-primary hover:underline">《隐私政策》</a>
+                    </label>
+                </div>
+
+                <!-- 注册按钮 -->
+                <button id="registerBtn" class="w-full bg-primary text-white py-3 rounded-xl font-medium mb-6 hover:bg-primary/90 active:scale-99 transition-all" disabled>
+                    注册
+                </button>
+
+                <!-- 登录链接 -->
+                <div class="text-center">
+                    <span class="text-gray-custom">已有账号?</span>
+                    <a href="login.html" class="text-primary hover:underline">立即登录</a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <script>
-        // 密码可见性切换
-        document.querySelectorAll('input[type="password"] + button').forEach(button => {
-            button.addEventListener('click', function() {
-                const icon = this.querySelector('i');
-                const input = this.previousElementSibling;
-                if (input.type === 'password') {
-                    input.type = 'text';
-                    icon.classList.remove('fa-eye-slash');
-                    icon.classList.add('fa-eye');
+        <script>
+            // 密码可见性切换
+            document.querySelectorAll('input[type="password"] + button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    const input = this.previousElementSibling;
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                });
+            });
+
+            // 验证码倒计时
+            const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+            verifyCodeBtn.addEventListener('click', function() {
+                let countdown = 60;
+                verifyCodeBtn.disabled = true;
+                verifyCodeBtn.textContent = `${countdown}s后重新获取`;
+                verifyCodeBtn.classList.add('bg-gray-100', 'text-gray-custom');
+                verifyCodeBtn.classList.remove('bg-primary/10', 'text-primary');
+
+                const timer = setInterval(() => {
+                    countdown--;
+                    verifyCodeBtn.textContent = `${countdown}s后重新获取`;
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        verifyCodeBtn.disabled = false;
+                        verifyCodeBtn.textContent = '获取验证码';
+                        verifyCodeBtn.classList.remove('bg-gray-100', 'text-gray-custom');
+                        verifyCodeBtn.classList.add('bg-primary/10', 'text-primary');
+                    }
+                }, 1000);
+            });
+
+            // 注册协议勾选状态
+            const agreementCheckbox = document.getElementById('agreement');
+            const registerBtn = document.getElementById('registerBtn');
+
+            agreementCheckbox.addEventListener('change', function() {
+                registerBtn.disabled = !this.checked;
+                if (this.checked) {
+                    registerBtn.classList.remove('opacity-50');
                 } else {
-                    input.type = 'password';
-                    icon.classList.remove('fa-eye');
-                    icon.classList.add('fa-eye-slash');
+                    registerBtn.classList.add('opacity-50');
                 }
             });
-        });
 
-        // 验证码倒计时
-        const verifyCodeBtn = document.getElementById('verifyCodeBtn');
-        verifyCodeBtn.addEventListener('click', function() {
-            let countdown = 60;
-            verifyCodeBtn.disabled = true;
-            verifyCodeBtn.textContent = `${countdown}s后重新获取`;
-            verifyCodeBtn.classList.add('bg-gray-100', 'text-gray-custom');
-            verifyCodeBtn.classList.remove('bg-primary/10', 'text-primary');
-
-            const timer = setInterval(() => {
-                countdown--;
-                verifyCodeBtn.textContent = `${countdown}s后重新获取`;
-                if (countdown <= 0) {
-                    clearInterval(timer);
-                    verifyCodeBtn.disabled = false;
-                    verifyCodeBtn.textContent = '获取验证码';
-                    verifyCodeBtn.classList.remove('bg-gray-100', 'text-gray-custom');
-                    verifyCodeBtn.classList.add('bg-primary/10', 'text-primary');
+            // 注册按钮点击事件
+            registerBtn.addEventListener('click', function() {
+                const phoneInput = document.querySelector('input[type="tel"]');
+                if (!phoneInput.value) {
+                    alert('请输入手机号');
+                    return;
                 }
-            }, 1000);
-        });
+                alert('注册成功');
+                // 实际应用中这里会跳转到登录页
+                window.location.href = 'login.html';
+            });
 
-        // 注册协议勾选状态
-        const agreementCheckbox = document.getElementById('agreement');
-        const registerBtn = document.getElementById('registerBtn');
-
-        agreementCheckbox.addEventListener('change', function() {
-            registerBtn.disabled = !this.checked;
-            if (this.checked) {
-                registerBtn.classList.remove('opacity-50');
-            } else {
-                registerBtn.classList.add('opacity-50');
-            }
-        });
-
-        // 注册按钮点击事件
-        registerBtn.addEventListener('click', function() {
-            const phoneInput = document.querySelector('input[type="tel"]');
-            if (!phoneInput.value) {
-                alert('请输入手机号');
-                return;
-            }
-            alert('注册成功');
-            // 实际应用中这里会跳转到登录页
-            window.location.href = 'login.html';
-        });
-
-        // 返回按钮
-        document.querySelector('.fa-arrow-left').parentElement.addEventListener('click', function() {
-            window.history.back();
-        });
-    </script>
+            // 返回按钮
+            document.querySelector('.fa-arrow-left').parentElement.addEventListener('click', function() {
+                window.history.back();
+            });
+        </script>
+    </div>
 </body>
 </html>

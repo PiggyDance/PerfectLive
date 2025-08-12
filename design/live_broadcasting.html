@@ -45,11 +45,22 @@
             .btn-fab {
                 @apply w-14 h-14 rounded-full flex items-center justify-center shadow-xl fixed bottom-24 right-6;
             }
+            /* 添加手机边框样式 */
+            .phone-mockup {
+                position: relative;
+                width: 375px;
+                height: 812px;
+                margin: 0 auto;
+                border: 16px solid #000;
+                border-radius: 40px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+                overflow: hidden;
+            }
         }
     </style>
 </head>
-<body class="bg-black text-white overflow-hidden">
-    <div class="phone-mockup relative m-auto">
+<body class="bg-[#f6f6f6] flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
         <!-- 顶部状态栏 -->
         <div class="absolute top-0 left-0 right-(-16px) h-(-16px) flex items-center justify-between px-4 z-50">
         <div class="text-xs flex items-center">
@@ -206,5 +217,6 @@
             }
         });
     </script>
+    </div>
 </body>
 </html>
