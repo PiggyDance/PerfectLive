@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完美直播 - 首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        /* 隐藏滚动条 */
+        ::-webkit-scrollbar { display: none; }
+        
+        /* 模拟手机样式 */
+        .phone-mockup {
+            position: relative;
+            width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            border: 16px solid #000;
+            border-radius: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        /* 信号栏 */
+        .status-bar {
+            height: 44px;
+            background-color: transparent;
+            color: white;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        /* 底部Tab栏 */
+        .bottom-tab {
+            height: 50px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #666;
+        }
+        
+        .tab-item.active {
+            color: #3b82f6;
+        }
+        
+        .broadcast-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -25px;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* 直播Feed样式 */
+        .live-feed {
+            height: calc(100% - 44px);
+            overflow-y: auto;
+            padding-bottom: 60px;
+        }
+        
+        .live-item {
+            height: 100vh;
+            position: relative;
+        }
+        
+        .live-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .live-info {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            padding: 0 16px;
+            color: white;
+        }
+        
+        .host-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-right: 10px;
+        }
+        
+        .interaction-area {
+            position: absolute;
+            bottom: 80px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .interaction-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+        
+        .gift-btn {
+            background-color: #f97316;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-[#f6f6f6] flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
+        <!-- 信号栏 -->
+        <div class="status-bar">
+            <div>9:41</div>
+            <div>
+                <i class="fa fa-signal"></i>
+                <i class="fa fa-wifi"></i>
+                <i class="fa fa-battery-full"></i>
+            </div>
+        </div>
+        
+        <!-- 直播Feed流 -->
+        <div class="live-feed">
+            <!-- 直播1 -->
+            <div class="live-item">
+                <img src="https://source.unsplash.com/random/1080x1920/?performing" alt="Live Broadcast" class="live-cover">
+                <div class="live-info flex items-end">
+                    <img src="https://source.unsplash.com/random/100x100/?person" alt="Host Avatar" class="host-avatar">
+                    <div>
+                        <h3 class="text-xl font-bold">Music Live Stream</h3>
+                        <p class="flex items-center"><i class="fa fa-user-circle mr-1"></i> @musician_star</p>
+                        <p class="flex items-center mt-1"><i class="fa fa-eye mr-1"></i> 12.5k watching</p>
+                    </div>
+                </div>
+                <div class="interaction-area">
+                    <div class="interaction-btn">
+                        <i class="fa fa-heart-o text-2xl"></i>
+                        <span>2.4k</span>
+                    </div>
+                    <div class="interaction-btn gift-btn">
+                        <i class="fa fa-gift"></i>
+                    </div>
+                    <div class="interaction-btn">
+                        <i class="fa fa-comment-o text-2xl"></i>
+                        <span>328</span>
+                    </div>
+                    <div class="interaction-btn">
+                        <i class="fa fa-share text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 直播2 -->
+            <div class="live-item">
+                <img src="https://source.unsplash.com/random/1080x1920/?gaming" alt="Live Broadcast" class="live-cover">
+                <div class="live-info flex items-end">
+                    <img src="https://source.unsplash.com/random/100x100/?gamer" alt="Host Avatar" class="host-avatar">
+                    <div>
+                        <h3 class="text-xl font-bold">Game Tournament</h3>
+                        <p class="flex items-center"><i class="fa fa-user-circle mr-1"></i> @game_master</p>
+                        <p class="flex items-center mt-1"><i class="fa fa-eye mr-1"></i> 8.7k watching</p>
+                    </div>
+                </div>
+                <div class="interaction-area">
+                    <div class="interaction-btn">
+                        <i class="fa fa-heart-o text-2xl"></i>
+                        <span>1.8k</span>
+                    </div>
+                    <div class="interaction-btn gift-btn">
+                        <i class="fa fa-gift"></i>
+                    </div>
+                    <div class="interaction-btn">
+                        <i class="fa fa-comment-o text-2xl"></i>
+                        <span>542</span>
+                    </div>
+                    <div class="interaction-btn">
+                        <i class="fa fa-share text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部Tab栏 -->
+        <div class="bottom-tab">
+            <div class="tab-item active">
+                <i class="fa fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </div>
+            <div class="broadcast-btn">
+                <i class="fa fa-plus"></i>
+            </div>
+            <div class="tab-item">
+                <i class="fa fa-user text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

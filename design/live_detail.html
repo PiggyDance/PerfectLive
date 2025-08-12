@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完美直播 - 直播详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        /* 隐藏滚动条 */
+        ::-webkit-scrollbar { display: none; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: transparent; }
+        ::-webkit-scrollbar-thumb:hover { background: transparent; }
+        body {
+            background-color: #f6f6f6;
+        }
+        
+        /* 模拟手机样式 */
+        .phone-mockup {
+            position: relative;
+            width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            border: 16px solid #000;
+            border-radius: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        /* 信号栏 */
+        .status-bar {
+            height: 44px;
+            background-color: transparent;
+            color: white;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        /* 直播视频区域 */
+        .live-video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .live-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 顶部信息栏 */
+        .top-info {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 16px;
+            color: white;
+            z-index: 100;
+        }
+        
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* 底部互动区域 */
+        .bottom-interaction {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 16px;
+            color: white;
+            z-index: 100;
+        }
+        
+        .host-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .host-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-right: 12px;
+        }
+        
+        .host-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .viewer-count {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .follow-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+            margin-left: auto;
+        }
+        
+        /* 评论区域 */
+        .comment-area {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 70px;
+            padding: 8px 16px;
+            margin-top: 10px;
+        }
+        
+        .comment-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            margin-right: 10px;
+        }
+        
+        .comment-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .send-btn {
+            color: #3b82f6;
+            background: none;
+            border: none;
+            font-weight: bold;
+        }
+        
+        /* 互动按钮区域 */
+        .interaction-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 16px;
+        }
+        
+        .interaction-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color:rgba(0,.0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
+        .btn-text {
+            font-size:.12px;
+        }
+        
+        .gift-btn {
+            background-color: #f97316;
+        }
+        
+        .connect-btn {
+            background-color: #ec4899;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+    <div class="phone-mockup">
+        <!-- 信号栏 -->
+        <div class="status-bar">
+            <div>9:45</div>
+            <div>
+                <i class="fa fa-signal"></i>
+                <i class="fa fa-wifi"></i>
+                <i class="fa fa-battery-full"></i>
+            </div>
+        </div>
+        
+        <!-- 直播视频区域 -->
+        <div class="live-video-container">
+            <img src="https://source.unplash.com/random/19/person" alt="Live Stream" class="live-video">
+            
+            <!-- 顶部信息栏 -->
+            <div class="top-info">
+                <div class="back-btn">
+                    <i class="fa fa-arrow-left"></i>
+                </div>
+                <div class="live-tag bg-red-500 text-white text-xs px-2 py-1 rounded-full flex items-center">
+                    <i class="fa fa-circle animate-pulse mr-1"></i> 直播中
+                </div>
+            </div>
+            
+            <!-- 底部互动区域 -->
+            <div class="bottom-interaction">
+                <div class="host-info">
+                    <img src="https://source.unsplash.com/random/100x/musician" alt="Host Avatar" class="host-avatar">
+                    <div>
+                        <div class="host-name">Music Live Stream</div>
+                        <div class="viewer-count"><i class="fa fa-eye mr-1"></i> 12.5k watching</div>
+                    </div>
+                    <button class="follow-btn">关注</button>
+                </div>
+                
+                <!-- 互动按钮区域 -->
+                <div class="interaction-buttons">
+                    <div class="interaction-btn">
+                        <div class="btn-icon">
+                            <i class="fa fa-thumbs-o-up text-xl"></i>
+                        </div>
+                        <div class="btn-text">2.4k</div>
+                    </div>
+                    <div class="interaction-btn">
+                        <div class="btn-icon gift-btn">
+                            <i class="fa fa-gift text-xl"></i>
+                        </div>
+                        <div class="btn-text">礼物</div>
+                    </div>
+                    <div class="interaction-btn">
+                        <div class="btn-icon connect-btn">
+                            <i class="fa fa-link text-xl"></i>
+                        </div>
+                        <div class="btn-text">连线</div>
+                    </div>
+                    <div class="interaction-btn">
+                        <div class="btn-icon">
+                            <i class="fa fa-share text-xl"></i>
+                        </div>
+                        <div class="btn-text">分享</div>
+                    </div>
+                </div>
+                
+                <!-- 评论区域 -->
+                <div class="comment-area">
+                    <i class="fa fa-smile-o text-xl"></i>
+                    <input type="text" class="comment-input" placeholder="发送评论...">
+                    <button class="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

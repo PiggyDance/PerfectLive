@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>完美直播 - 直播中</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF3B30',
+                        secondary: '#FF9500',
+                        dark: '#1C1C1E',
+                        light: '#F5F5F7',
+                        'gray-custom': '#8E8E93'
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hidden::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hidden {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .live-indicator {
+                @apply w-2 h-2 bg-red-500 rounded-full animate-pulse inline-block mr-1;
+            }
+            .btn-circle {
+                @apply w-12 h-12 rounded-full flex items-center justify-center shadow-lg;
+            }
+            .btn-fab {
+                @apply w-14 h-14 rounded-full flex items-center justify-center shadow-xl fixed bottom-24 right-6;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-hidden">
+    <div class="phone-mockup relative m-auto">
+        <!-- 顶部状态栏 -->
+        <div class="absolute top-0 left-0 right-(-16px) h-(-16px) flex items-center justify-between px-4 z-50">
+        <div class="text-xs flex items-center">
+            <span class="live-indicator"></span>
+            <span>直播中</span>
+        </div>
+        <div class="text-xs">
+            <i class="fa fa-signal mr-1"></i>
+            <i class="fa fa-wifi mr-1"></i>
+            <i class="fa fa-battery-full"></i>
+        </div>
+    </div>
+
+    <!-- 直播画面区域 -->
+    <div class="relative w-full h-full">
+        <!-- 主直播画面 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70 z-10"></div>
+        <img src="https://picsum.photos/1080/1920" alt="直播画面" class="w-full h-full object-cover">
+
+        <!-- 观看人数 -->
+        <div class="absolute top-10 right-4 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-sm flex items-center z-20">
+            <i class="fa fa-eye mr-1"></i> 1.2万观看
+        </div>
+
+        <!-- 结束直播按钮 -->
+        <div class="btn-fab bg-red-500 text-white z-30 hover:bg-red-600 active:scale-95 transition-all">
+            <i class="fa fa-stop text-xl"></i>
+        </div>
+
+        <!-- 美颜快捷设置 -->
+        <div class="absolute top-10 left-4 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1 text-sm flex items-center z-20">
+            <i class="fa fa-magic mr-1"></i> 美颜
+        </div>
+    </div>
+
+    <!-- 底部互动工具栏 -->
+    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4 pb-8 z-20">
+        <div class="flex justify-between items-end">
+            <!-- 左侧评论输入 -->
+            <div class="w-3/5 relative">
+                <input type="text" placeholder="发送评论..." class="bg-white/10 backdrop-blur-md rounded-full py-2 pl-4 pr-10 text-sm w-full focus:outline-none focus:ring-2 focus:ring-primary/50">
+                <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-primary">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <!-- 右侧互动按钮组 -->
+            <div class="flex flex-col items-center space-y-3">
+                <div class="flex flex-col items-center">
+                    <div class="btn-circle bg-white/10 backdrop-blur-sm">
+                        <i class="fa fa-heart-o text-xl"></i>
+                    </div>
+                    <span class="text-xs mt-1">1.5万</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="btn-circle bg-white/10 backdrop-blur-sm">
+                        <i class="fa fa-gift text-xl"></i>
+                    </div>
+                    <span class="text-xs mt-1">礼物</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="btn-circle bg-white/10 backdrop-blur-sm">
+                        <i class="fa fa-users text-xl"></i>
+                    </div>
+                    <span class="text-xs mt-1">连线</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="btn-circle bg-white/10 backdrop-blur-sm">
+                        <i class="fa fa-share-alt text-xl"></i>
+                    </div>
+                    <span class="text-xs mt-1">分享</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评论滚动区域 -->
+    <div class="absolute bottom-32 left-4 right-1/3 max-h-40 overflow-y-auto scrollbar-hidden z-20">
+        <div class="space-y-2">
+            <div class="flex items-start">
+                <img src="https://picsum.photos/32/32?random=1" alt="用户头像" class="w-6 h-6 rounded-full mr-2">
+                <div class="bg-black/50 backdrop-blur-sm rounded-xl px-3 py-1.5 text-sm max-w-[80%]">
+                    <span class="text-primary font-medium">观众1234</span>
+                    <span class="ml-1">主播好厉害！</span>
+                </div>
+            </div>
+            <div class="flex items-start">
+                <img src="https://picsum.photos/32/32?random=2" alt="用户头像" class="w-6 h-6 rounded-full mr-2">
+                <div class="bg-black/50 backdrop-blur-sm rounded-xl px-3 py-1.5 text-sm max-w-[80%]">
+                    <span class="text-secondary font-medium">VIP用户888</span>
+                    <span class="ml-1">送你一个火箭！🚀</span>
+                </div>
+            </div>
+            <!-- 更多评论 -->
+            <div class="flex items-start">
+                <img src="https://picsum.photos/32/32?random=3" alt="用户头像" class="w-6 h-6 rounded-full mr-2">
+                <div class="bg-black/50 backdrop-blur-sm rounded-xl px-3 py-1.5 text-sm max-w-[80%]">
+                    <span class="text-primary font-medium">新观众</span>
+                    <span class="ml-1">刚来，这是什么活动？</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 美颜设置面板 (默认隐藏) -->
+    <div class="absolute top-20 left-4 bg-black/70 backdrop-blur-md rounded-xl p-3 z-40 hidden">
+        <div class="text-sm font-medium mb-2">美颜设置</div>
+        <div class="grid grid-cols-5 gap-2">
+            <button class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-1">
+                    <i class="fa fa-adjust"></i>
+                </div>
+                <span class="text-xs">滤镜</span>
+            </button>
+            <button class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-1">
+                    <i class="fa fa-leaf"></i>
+                </div>
+                <span class="text-xs">磨皮</span>
+            </button>
+            <button class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-1">
+                    <i class="fa fa-cut"></i>
+                </div>
+                <span class="text-xs">瘦脸</span>
+            </button>
+            <button class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-1">
+                    <i class="fa fa-eye"></i>
+                </div>
+                <span class="text-xs">大眼</span>
+            </button>
+            <button class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-1">
+                    <i class="fa fa-paint-brush"></i>
+                </div>
+                <span class="text-xs">美妆</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互效果
+        document.querySelector('.fa-magic').parentElement.addEventListener('click', function() {
+            const panel = document.querySelector('.absolute.top-20.left-4');
+            panel.classList.toggle('hidden');
+        });
+
+        // 结束直播按钮效果
+        document.querySelector('.fa-stop').parentElement.parentElement.addEventListener('click', function() {
+            if(confirm('确定要结束直播吗？')) {
+                alert('直播已结束');
+                // 这里可以添加跳转到主页的逻辑
+            }
+        });
+    </script>
+</body>
+</html>
